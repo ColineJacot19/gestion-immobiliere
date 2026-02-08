@@ -1,0 +1,184 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: rgb(183, 183, 183);
+    font-size: medium;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-content {
+    margin-left: 250px !important;
+    padding: 15px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 250px);
+    
+}
+
+.main-content h1 {
+    margin-bottom: 1rem !important;
+    font-size: 1.5rem !important;
+}
+
+
+/*navigation bar */
+
+.navbar {
+    position: fixed !important;          /* Fixe la navbar à gauche */
+    display: block !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 250px !important;            /* Largeur de la navbar */
+    height: 100vh !important;           /* Toute la hauteur de l'écran */
+    padding: 20px 0;
+    overflow-y: auto;        /* Scroll si trop de liens */
+    z-index: 1000;          /* Au-dessus du contenu */
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+}
+
+/* Container dans la navbar */
+.navbar .container {
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;      /* Enlève la limite de largeur Bootstrap */
+}
+
+.navbar-logo-container {
+    width: 100%;
+    text-align: center;
+    padding: 20px 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+
+.navbar-logo {
+    width: 80px;
+    height: auto;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+    opacity: 1; /* Visible par défaut sur toutes les pages sauf index */
+    transition: opacity 0.3s ease;
+}
+
+/* Seulement sur la page d'accueil, masquer le logo au début */
+body.page-accueil .navbar-logo {
+    opacity: 0;
+}
+
+.navbar-nav {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative;
+    z-index: 1; /* En dessous du logo animé */
+}
+
+.navbar .nav-item {
+    list-style: none;
+    margin-left: 20px;
+    width: 100%;
+    color: black;
+}
+
+.navbar .nav-link {
+    color:rgba(0, 0, 0, 0.5);
+    padding: 15px 20px;
+    text-decoration: none;
+    display: block;
+    border: none;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.navbar .nav-link:hover {
+    color: black;
+    padding-left: 15px;
+}
+
+.navbar .nav-link:active {
+    color: black;
+    border-left: 3px solid black;
+}
+
+
+.card {
+    position: relative !important;
+    z-index: 1 !important;             /* Derrière la navbar */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: none;
+    margin-bottom: 20px;
+}
+
+/* Formulaire*/
+
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.form-row label {
+    min-width: 120px;        /* Largeur fixe pour les labels */
+    margin-right: 10px;
+    margin-bottom: 0;
+    font-weight: 200;
+}
+
+.form-row .form-control,
+.form-row .form-select {
+    flex: 1;                 /* Input prend l'espace restant */
+}
+
+/* Pour plusieurs champs sur la même ligne */
+.form-row-double {
+    display: flex;
+    gap: 20px;              /* Espace entre les groupes */
+    margin-bottom: 0.75rem;
+}
+
+.form-row-double .field-group {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.form-row-double .field-group label {
+    min-width: 100px;
+    margin-right: 10px;
+    margin-bottom: 0;
+}
+
+/* animation pour le logo */
+.logo-fade-in {
+    animation: fadeIn 2s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.checkbox-two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.checkbox-two-columns .form-check {
+    margin-bottom: 0.5rem;
+}

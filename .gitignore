@@ -1,0 +1,7 @@
+# Fichiers de configuration locale
+config/database.php
+
+# Autres fichiers sensibles
+*.log
+.DS_Store
+Thumbs.db
